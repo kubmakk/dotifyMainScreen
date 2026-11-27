@@ -6,39 +6,26 @@
 //
 
 import UIKit
+import SnapKit
 
 class ViewController: UIViewController {
     
-    private let dotifuLogo: UIImageView = {
-        
-        let view = UIImageView()
-        return view
-        
-    }()
-    
-    private let mainFieldText: UITextField = {
-        let text = UITextField()
-        return text
-        
-    }()
-    
-    private let myAlbumsTexField: UITextField = {
-        let text = UITextField()
-        return text
-    }
-
-    private let scrollView: UIScrollView = {
-        let scrollView = UIScrollView()
-        scrollView.showsVerticalScrollIndicator = false
-        return scrollView
-    }()
+    private let infoView = InfoView()
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
+        view.addSubview(infoView)
+        infoView.snp.makeConstraints {
+            $0.leading.trailing.equalToSuperview()
+            $0.top.equalTo(view).offset(30)
+            $0.height.equalTo(440)
+        }
+        view.backgroundColor = .systemPink
     }
+    
 
 
 }
 
+    

@@ -8,8 +8,18 @@
 
 /* Begin PBXBuildFile section */
 		4C0F8EF530BA1170006BC20C /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0F8EF430BA1170006BC20C /* SnapKit */; };
-		4C0F8EF730BA1170006BC20C /* SnapKit-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0F8EF630BA1170006BC20C /* SnapKit-Dynamic */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4C0F8EF930BA164B006BC20C /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = Frameworks;
+			files = (
+			);
+			name = "Embed Frameworks";
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		4C0F8EAB30BA107E006BC20C /* dotifyMainScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dotifyMainScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -41,7 +51,6 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				4C0F8EF530BA1170006BC20C /* SnapKit in Frameworks */,
-				4C0F8EF730BA1170006BC20C /* SnapKit-Dynamic in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -73,6 +82,7 @@
 				4C0F8EA730BA107E006BC20C /* Sources */,
 				4C0F8EA830BA107E006BC20C /* Frameworks */,
 				4C0F8EA930BA107E006BC20C /* Resources */,
+				4C0F8EF930BA164B006BC20C /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -82,7 +92,6 @@
 			name = dotifyMainScreen;
 			packageProductDependencies = (
 				4C0F8EF430BA1170006BC20C /* SnapKit */,
-				4C0F8EF630BA1170006BC20C /* SnapKit-Dynamic */,
 			);
 			productName = dotifyMainScreen;
 			productReference = 4C0F8EAB30BA107E006BC20C /* dotifyMainScreen.app */;
@@ -366,11 +375,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4C0F8EF330BA1170006BC20C /* XCRemoteSwiftPackageReference "SnapKit" */;
 			productName = SnapKit;
-		};
-		4C0F8EF630BA1170006BC20C /* SnapKit-Dynamic */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4C0F8EF330BA1170006BC20C /* XCRemoteSwiftPackageReference "SnapKit" */;
-			productName = "SnapKit-Dynamic";
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
