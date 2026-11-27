@@ -6,6 +6,11 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4C0F8EF530BA1170006BC20C /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0F8EF430BA1170006BC20C /* SnapKit */; };
+		4C0F8EF730BA1170006BC20C /* SnapKit-Dynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0F8EF630BA1170006BC20C /* SnapKit-Dynamic */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		4C0F8EAB30BA107E006BC20C /* dotifyMainScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dotifyMainScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -35,6 +40,8 @@
 		4C0F8EA830BA107E006BC20C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				4C0F8EF530BA1170006BC20C /* SnapKit in Frameworks */,
+				4C0F8EF730BA1170006BC20C /* SnapKit-Dynamic in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -73,6 +80,10 @@
 				4C0F8EAD30BA107E006BC20C /* dotifyMainScreen */,
 			);
 			name = dotifyMainScreen;
+			packageProductDependencies = (
+				4C0F8EF430BA1170006BC20C /* SnapKit */,
+				4C0F8EF630BA1170006BC20C /* SnapKit-Dynamic */,
+			);
 			productName = dotifyMainScreen;
 			productReference = 4C0F8EAB30BA107E006BC20C /* dotifyMainScreen.app */;
 			productType = "com.apple.product-type.application";
@@ -101,6 +112,9 @@
 			);
 			mainGroup = 4C0F8EA230BA107E006BC20C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4C0F8EF330BA1170006BC20C /* XCRemoteSwiftPackageReference "SnapKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4C0F8EAC30BA107E006BC20C /* Products */;
 			projectDirPath = "";
@@ -138,6 +152,7 @@
 				DEVELOPMENT_TEAM = JQ8Q25CXN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = dotifyMainScreen/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -170,6 +185,7 @@
 				DEVELOPMENT_TEAM = JQ8Q25CXN4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = dotifyMainScreen/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -333,6 +349,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4C0F8EF330BA1170006BC20C /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4C0F8EF430BA1170006BC20C /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C0F8EF330BA1170006BC20C /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		4C0F8EF630BA1170006BC20C /* SnapKit-Dynamic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C0F8EF330BA1170006BC20C /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = "SnapKit-Dynamic";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4C0F8EA330BA107E006BC20C /* Project object */;
 	validationLevel = 1;
