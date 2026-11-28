@@ -49,7 +49,7 @@ extension HomeLayout {
         let group = NSCollectionLayoutGroup.horizontal(
             layoutSize: NSCollectionLayoutSize(
                 widthDimension: .fractionalWidth(1),
-                heightDimension: .absolute(140)
+                heightDimension: .absolute(240)
             ),
             subitems: [item]
         )

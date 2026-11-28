@@ -53,13 +53,20 @@ final class AlbumCell: UICollectionViewCell {
     }
 
     private func setupUI() {
-
         contentView.addSubview(albumView)
-        
-        albumView.snp.makeConstraints {
-            $0.edges.equalToSuperview()
+
+        albumView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
         }
-        
+    }
+
+    func configure(with album: Album) {
+        let image: UIImage? = nil // TODO: load from album.artworkURL if available
+        albumView.configure(
+            image: image,
+            title: album.title,
+            artist: album.artist
+        )
     }
 }
 
@@ -79,12 +86,19 @@ final class TrackCell: UICollectionViewCell {
     }
 
     private func setupUI() {
-
         contentView.addSubview(trackView)
-        
-        trackView.snp.makeConstraints {
-            $0.edges.equalToSuperview()
+
+        trackView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
         }
-        
+    }
+
+    func configure(with track: Track) {
+        let image: UIImage? = nil
+        trackView.configure(
+            image: image,
+            title: track.name,
+            artist: ""
+        )
     }
 }

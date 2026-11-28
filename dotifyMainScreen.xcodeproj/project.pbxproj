@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		4C0F8EF530BA1170006BC20C /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4C0F8EF430BA1170006BC20C /* SnapKit */; };
+		4C0F8F0930BA4FF5006BC20C /* Album.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0F8F0830BA4FF5006BC20C /* Album.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -23,6 +24,7 @@
 
 /* Begin PBXFileReference section */
 		4C0F8EAB30BA107E006BC20C /* dotifyMainScreen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = dotifyMainScreen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C0F8F0830BA4FF5006BC20C /* Album.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Album.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -60,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				4C0F8EAD30BA107E006BC20C /* dotifyMainScreen */,
+				4C0F8F0830BA4FF5006BC20C /* Album.swift */,
 				4C0F8EAC30BA107E006BC20C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -146,6 +149,7 @@
 		4C0F8EA730BA107E006BC20C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				4C0F8F0930BA4FF5006BC20C /* Album.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */

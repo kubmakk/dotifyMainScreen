@@ -95,6 +95,192 @@ final class InfoView: UIView {
     }
     }
 
-final class AlbumView: UIView {}
+final class AlbumView: UIView {
 
-final class TrackView: UIView {}
+    private let coverImage: UIImageView = {
+        let image = UIImageView()
+        image.contentMode = .scaleAspectFill
+        image.clipsToBounds = true
+        image.layer.cornerRadius = 12
+        image.backgroundColor = .darkGray
+        return image
+    }()
+
+    private let titleLabel: UILabel = {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 16, weight: .semibold)
+        label.textColor = .white
+        label.numberOfLines = 1
+        return label
+    }()
+
+    private let artistLabel: UILabel = {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 13, weight: .regular)
+        label.textColor = .lightGray
+        label.numberOfLines = 1
+        return label
+    }()
+
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupUI()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+
+    private func setupUI() {
+        addSubview(coverImage)
+        addSubview(titleLabel)
+        addSubview(artistLabel)
+
+        setupConstraints()
+    }
+
+    private func setupConstraints() {
+
+        coverImage.snp.makeConstraints {
+            $0.top.leading.trailing.equalToSuperview()
+            $0.height.equalTo(coverImage.snp.width)
+        }
+
+        titleLabel.snp.makeConstraints {
+            $0.top.equalTo(coverImage.snp.bottom).offset(8)
+            $0.leading.trailing.equalToSuperview()
+        }
+
+        artistLabel.snp.makeConstraints {
+            $0.top.equalTo(titleLabel.snp.bottom).offset(4)
+            $0.leading.trailing.bottom.equalToSuperview()
+        }
+    }
+
+
+    func configure(
+        image: UIImage?,
+        title: String,
+        artist: String
+    ) {
+        coverImage.image = image
+        titleLabel.text = title
+        artistLabel.text = artist
+    }
+}
+
+final class TrackView: UIView {
+
+    private let coverImage: UIImageView = {
+        let image = UIImageView()
+        image.contentMode = .scaleAspectFill
+        image.clipsToBounds = true
+        image.layer.cornerRadius = 6
+        image.backgroundColor = .darkGray
+        return image
+    }()
+
+    private let titleLabel: UILabel = {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 16, weight: .medium)
+        label.textColor = .white
+        label.numberOfLines = 1
+        return label
+    }()
+
+    private let artistLabel: UILabel = {
+        let label = UILabel()
+        label.font = .systemFont(ofSize: 14, weight: .regular)
+        label.textColor = .lightGray
+        label.numberOfLines = 1
+        return label
+    }()
+
+    private let moreButton: UIButton = {
+        var config = UIButton.Configuration.plain()
+
+        config.image = UIImage(systemName: "ellipsis")
+        config.baseForegroundColor = .lightGray
+        config.contentInsets = .zero
+
+        config.preferredSymbolConfigurationForImage =
+            UIImage.SymbolConfiguration(
+                pointSize: 22,
+                weight: .semibold
+            )
+
+        let button = UIButton(configuration: config)
+        button.accessibilityLabel = "Дополнительные действия"
+
+        return button
+    }()
+
+    private lazy var textStack: UIStackView = {
+        let stack = UIStackView(
+            arrangedSubviews: [titleLabel, artistLabel]
+        )
+
+        stack.axis = .vertical
+        stack.alignment = .fill
+        stack.spacing = 4
+
+        return stack
+    }()
+
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        setupUI()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    // MARK: - Setup UI
+
+    private func setupUI() {
+        addSubview(coverImage)
+        addSubview(textStack)
+        addSubview(moreButton)
+        
+        setupConstraints()
+    }
+
+    private func setupConstraints() {
+
+        coverImage.snp.makeConstraints {
+            $0.leading.equalToSuperview()
+            $0.centerY.equalToSuperview()
+            $0.size.equalTo(56)
+            $0.top.greaterThanOrEqualToSuperview()
+            $0.bottom.lessThanOrEqualToSuperview()
+        }
+
+        moreButton.snp.makeConstraints {
+            $0.trailing.equalToSuperview()
+            $0.centerY.equalToSuperview()
+            $0.size.equalTo(44)
+        }
+
+        textStack.snp.makeConstraints {
+            $0.leading.equalTo(coverImage.snp.trailing).offset(12)
+            $0.trailing.equalTo(moreButton.snp.leading).offset(-8)
+            $0.centerY.equalToSuperview()
+        }
+    }
+
+
+    func configure(
+        image: UIImage?,
+        title: String,
+        artist: String
+    ) {
+        coverImage.image = image
+        titleLabel.text = title
+        artistLabel.text = artist
+    }
+
+}
