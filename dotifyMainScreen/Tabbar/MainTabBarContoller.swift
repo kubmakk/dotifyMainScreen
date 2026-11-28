@@ -12,15 +12,16 @@ import SnapKit
 final class MainTabBarContoller: UITabBarController {
     
     private let miniPlayer = MiniPlayerView()
+    private let mainTabBar = MainTabBarView()
     private var tracks: [Track] = []
 
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupTabs()
-        setupColorTab()
+        setupMainTabBar()
+//        setupColorTab()
         setupMiniPlayer()
-        viewDidLayoutSubviews()
         
         miniPlayer.configure(title: "Цветы", artist: "ssshhhiiittt!", image: UIImage(named: "track4"))
         
@@ -53,12 +54,35 @@ final class MainTabBarContoller: UITabBarController {
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        view.bringSubviewToFront(mainTabBar)
         view.bringSubviewToFront(miniPlayer)
     }
     
-    private func setupColorTab(){
-        tabBar.tintColor = .white
-        tabBar.unselectedItemTintColor = .systemGray
+//    private func setupColorTab(){
+//        tabBar.tintColor = .white
+//        tabBar.unselectedItemTintColor = .systemGray
+//    }
+    
+    private func setupMainTabBar() {
+
+        // Скрываем системный TabBar
+        if #available(iOS 18.0, *) {
+            setTabBarHidden(true, animated: false)
+        } else {
+            tabBar.isHidden = true
+        }
+
+        view.addSubview(mainTabBar)
+
+        mainTabBar.snp.makeConstraints { make in
+            make.leading.trailing.equalToSuperview().inset(8)
+            make.bottom.equalTo(view.safeAreaLayoutGuide).inset(8)
+            make.height.equalTo(64)
+        }
+
+        mainTabBar.onTabSelected = { [weak self] index in
+            self?.selectedIndex = index
+        }
     }
     
     private func setupMiniPlayer() {
@@ -66,12 +90,12 @@ final class MainTabBarContoller: UITabBarController {
 
         miniPlayer.snp.makeConstraints { make in
             make.leading.trailing.equalToSuperview().inset(8)
-            make.bottom.equalTo(tabBar.snp.top).offset(-4)
+            make.bottom.equalTo(mainTabBar.snp.top).offset(-4)
             make.height.equalTo(64)
         }
 
         viewControllers?.forEach {
-            $0.additionalSafeAreaInsets.bottom = 68
+            $0.additionalSafeAreaInsets.bottom = 144
         }
     }
     
