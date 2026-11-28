@@ -15,7 +15,7 @@ final class InfoView: UIView {
     
     private let mainImage: UIImageView = {
         var main = UIImageView()
-        main.image = UIImage(systemName: "play.circle.fill")
+        main.image = UIImage(named: "mainScreen")
         main.clipsToBounds = true
         main.contentMode = .scaleAspectFill
         return main
@@ -25,7 +25,7 @@ final class InfoView: UIView {
         
         let view = UIImageView()
         view.clipsToBounds = true
-        view.image = UIImage(systemName: "play.circle.fill")
+        view.image = UIImage(named: "logo")
         view.contentMode = .scaleAspectFill
         return view
         

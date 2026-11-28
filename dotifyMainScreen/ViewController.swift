@@ -44,10 +44,18 @@ class ViewController: UIViewController {
         return collectionView
     }()
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+
+        navigationController?.setNavigationBarHidden(
+            true,
+            animated: false
+        )
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.backgroundColor = .systemPink
+        view.backgroundColor = UIColor(white: 10.0 / 255.0, alpha: 1)
         
         view.addSubview(collectionView)
         
@@ -59,20 +67,20 @@ class ViewController: UIViewController {
     }
     
     private func loadMockData() {
-        let track1 = Track(name: "Blinding Lights", duration: 200, artist: "Harry Styles")
-        let track2 = Track(name: "Levitating", duration: 203, artist: "Post Malone")
-        let track3 = Track(name: "Save Your Tears", duration: 215, artist: "Dua Lipa")
-        let track4 = Track(name: "Watermelon Sugar", duration: 174, artist: "The Weeknd")
-        let track5 = Track(name: "Don't Start Now", duration: 183, artist: "ssshhhiiittt!")
-        let track6 = Track(name: "Circles", duration: 211, artist: "Nirvana")
+        let track1 = Track(name: "Blinding Lights", duration: 200, artist: "Harry Styles", image: "track1")
+        let track2 = Track(name: "Levitating", duration: 203, artist: "Post Malone", image: "track2")
+        let track3 = Track(name: "Save Your Tears", duration: 215, artist: "Dua Lipa", image: "track3")
+        let track4 = Track(name: "Watermelon Sugar", duration: 174, artist: "The Weeknd", image: "track4")
+        let track5 = Track(name: "Don't Start Now", duration: 183, artist: "ssshhhiiittt!", image: "track5")
+        let track6 = Track(name: "Circles", duration: 211, artist: "Nirvana", image: "track6")
 
         self.tracks = [track1, track2, track3, track4, track5, track6]
 
-        let album1 = Album(title: "Для вас", artist: "The Weeknd, Dua Lipa")
-        let album2 = Album(title: "Открытия", artist: "Dua Lipa, ssshhhiiittt!")
-        let album3 = Album(title: "Fine Line", artist: "Harry Styles")
-        let album4 = Album(title: "Hollywood's Bleeding", artist: "Post Malone")
-        let album5 = Album(title: "1989 (Taylor's Version)", artist: "Taylor Swift")
+        let album1 = Album(title: "Для вас", artist: "The Weeknd, Dua Lipa", image: "album1")
+        let album2 = Album(title: "Открытия", artist: "Dua Lipa, ssshhhiiittt!", image: "album1")
+        let album3 = Album(title: "Избранное", artist: "Harry Styles", image: "album1")
+        let album4 = Album(title: "Для концертов", artist: "Post Malone", image: "album1")
+        let album5 = Album(title: "Расслабончик", artist: "Taylor Swift", image: "album1")
 
         self.albums = [album1, album2, album3, album4, album5]
 

@@ -57,9 +57,8 @@ final class AlbumCell: UICollectionViewCell {
     }
 
     func configure(with album: Album) {
-        let image: UIImage? = nil
         albumView.configure(
-            image: image,
+            image: UIImage(named: album.image),
             title: album.title,
             artist: album.artist
         )
@@ -90,7 +89,6 @@ final class TrackCell: UICollectionViewCell {
     }
 
     func configure(with track: Track) {
-        let image: UIImage? = nil
-        trackView.configure(image: image, title: track.name, artist: track.artist)
+        trackView.configure(image: UIImage(named: track.image), title: track.name, artist: track.artist)
     }
 }

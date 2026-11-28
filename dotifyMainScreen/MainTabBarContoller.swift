@@ -26,8 +26,8 @@ final class MainTabBarContoller: UITabBarController {
         
     }
     
-    private func makeNavigationController(image: String, selectedImage: String) -> UINavigationController {
-        let root = ViewController()
+    private func makeNavigationController(root: UIViewController, image: String, selectedImage: String) -> UINavigationController {
+        let root = root
         
         let navigation = UINavigationController(rootViewController: root)
         
@@ -40,10 +40,10 @@ final class MainTabBarContoller: UITabBarController {
     }
     
     private func setupTabs(){
-        let home = makeNavigationController(image: "house", selectedImage: "house.fill")
-        let folder = makeNavigationController(image: "folder", selectedImage: "folder.fill")
-        let search = makeNavigationController(image: "magnifyingglass", selectedImage: "magnifyingglass.fill")
-        let settings = makeNavigationController(image: "gear", selectedImage: "gear.fill")
+        let home = makeNavigationController(root: ViewController(), image: "house", selectedImage: "house.fill")
+        let folder = makeNavigationController(root: SecondViewController(), image: "folder", selectedImage: "folder.fill")
+        let search = makeNavigationController(root: SecondViewController(), image: "magnifyingglass", selectedImage: "magnifyingglass.fill")
+        let settings = makeNavigationController(root: SecondViewController(), image: "gear", selectedImage: "gear.fill")
         
         viewControllers = [home, folder, search, settings]
         
