@@ -49,7 +49,7 @@ extension HomeLayout {
         let group = NSCollectionLayoutGroup.horizontal(
             layoutSize: NSCollectionLayoutSize(
                 widthDimension: .fractionalWidth(1),
-                heightDimension: .absolute(240)
+                heightDimension: .absolute(440)
             ),
             subitems: [item]
         )
@@ -78,7 +78,7 @@ extension HomeLayout {
         let group = NSCollectionLayoutGroup.horizontal(
             layoutSize: NSCollectionLayoutSize(
                 widthDimension: .fractionalWidth(0.3),
-                heightDimension: .absolute(140)
+                heightDimension: .absolute(240)
             ),
             subitems: [item]
         )
@@ -101,35 +101,40 @@ extension HomeLayout {
         return section
     }
     
-    private static func makeRecommendationSection() -> NSCollectionLayoutSection {
-        
+    private static func makeRecommendationSection()
+        -> NSCollectionLayoutSection {
+
         let item = NSCollectionLayoutItem(
             layoutSize: NSCollectionLayoutSize(
                 widthDimension: .fractionalWidth(1),
-                heightDimension: .fractionalHeight(1)
+                heightDimension: .absolute(66)
             )
         )
-        
+
         let group = NSCollectionLayoutGroup.vertical(
             layoutSize: NSCollectionLayoutSize(
                 widthDimension: .fractionalWidth(1),
                 heightDimension: .absolute(140)
-            ), repeatingSubitem: item, count: 2
+            ),
+            subitems: [item, item]
         )
-        
+
         group.interItemSpacing = .fixed(8)
+
         let section = NSCollectionLayoutSection(group: group)
-        
+
         section.orthogonalScrollingBehavior = .groupPaging
         section.interGroupSpacing = 12
-        
+
         section.contentInsets = NSDirectionalEdgeInsets(
             top: 16,
             leading: 16,
             bottom: 16,
             trailing: 16
         )
-        
+
+        section.boundarySupplementaryItems = [makeSectionHeader()]
+
         return section
     }
     

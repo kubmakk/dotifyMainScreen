@@ -9,8 +9,6 @@ import Foundation
 import UIKit
 import SnapKit
 
-import UIKit
-
 final class InfoCell: UICollectionViewCell {
 
     static let identifier = "InfoCell"
@@ -27,13 +25,11 @@ final class InfoCell: UICollectionViewCell {
     }
 
     private func setupUI() {
-
         contentView.addSubview(infoView)
-        
-        infoView.snp.makeConstraints {
-            $0.edges.equalToSuperview()
+
+        infoView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
         }
-        
     }
 }
 
@@ -61,7 +57,7 @@ final class AlbumCell: UICollectionViewCell {
     }
 
     func configure(with album: Album) {
-        let image: UIImage? = nil // TODO: load from album.artworkURL if available
+        let image: UIImage? = nil
         albumView.configure(
             image: image,
             title: album.title,
