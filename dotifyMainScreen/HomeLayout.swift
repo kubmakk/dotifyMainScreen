@@ -58,10 +58,6 @@ extension HomeLayout {
 
         section.orthogonalScrollingBehavior = .none
 
-        section.contentInsets = NSDirectionalEdgeInsets(
-            top: 16, leading: 16,
-            bottom: 16, trailing: 16
-        )
 
         return section
     }
@@ -77,8 +73,8 @@ extension HomeLayout {
 
         let group = NSCollectionLayoutGroup.horizontal(
             layoutSize: NSCollectionLayoutSize(
-                widthDimension: .fractionalWidth(0.3),
-                heightDimension: .absolute(240)
+                widthDimension: .fractionalWidth(0.7),
+                heightDimension: .absolute(190)
             ),
             subitems: [item]
         )
@@ -92,9 +88,9 @@ extension HomeLayout {
         section.boundarySupplementaryItems = [makeSectionHeader()]
 
         section.contentInsets = NSDirectionalEdgeInsets(
-            top: 16,
+            top: 0,
             leading: 16,
-            bottom: 16,
+            bottom: 0,
             trailing: 16
         )
 
@@ -127,10 +123,10 @@ extension HomeLayout {
         section.interGroupSpacing = 12
 
         section.contentInsets = NSDirectionalEdgeInsets(
-            top: 16,
+            top: 0,
             leading: 16,
-            bottom: 16,
-            trailing: 16
+            bottom: 0,
+            trailing: 0
         )
 
         section.boundarySupplementaryItems = [makeSectionHeader()]

@@ -9,6 +9,8 @@ import Foundation
 import UIKit
 import SnapKit
 
+//MARK: - InfoView
+
 final class InfoView: UIView {
     
     private let mainImage: UIImageView = {
@@ -95,20 +97,21 @@ final class InfoView: UIView {
     }
     }
 
+//MARK: - AlbumView
 final class AlbumView: UIView {
 
     private let coverImage: UIImageView = {
         let image = UIImageView()
         image.contentMode = .scaleAspectFill
         image.clipsToBounds = true
-        image.layer.cornerRadius = 12
+        image.layer.cornerRadius = 18
         image.backgroundColor = .darkGray
         return image
     }()
 
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.font = .systemFont(ofSize: 16, weight: .semibold)
+        label.font = .systemFont(ofSize: 20, weight: .heavy)
         label.textColor = .white
         label.numberOfLines = 1
         return label
@@ -145,7 +148,7 @@ final class AlbumView: UIView {
 
         coverImage.snp.makeConstraints {
             $0.top.leading.trailing.equalToSuperview()
-            $0.height.equalTo(coverImage.snp.width)
+            $0.height.equalTo(coverImage.snp.width).multipliedBy(0.5)
         }
 
         titleLabel.snp.makeConstraints {
@@ -171,6 +174,8 @@ final class AlbumView: UIView {
         artistLabel.text = artist
     }
 }
+
+//MARK: - InfoView
 
 final class TrackView: UIView {
 
@@ -240,8 +245,6 @@ final class TrackView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
 
-    // MARK: - Setup UI
-
     private func setupUI() {
         addSubview(coverImage)
         addSubview(textStack)
@@ -261,14 +264,14 @@ final class TrackView: UIView {
         }
 
         moreButton.snp.makeConstraints {
-            $0.trailing.equalToSuperview()
+            $0.trailing.equalToSuperview().offset(-24)
             $0.centerY.equalToSuperview()
             $0.size.equalTo(44)
         }
 
         textStack.snp.makeConstraints {
             $0.leading.equalTo(coverImage.snp.trailing).offset(12)
-            $0.trailing.equalTo(moreButton.snp.leading).offset(-8)
+            $0.trailing.equalTo(moreButton.snp.leading).offset(8)
             $0.centerY.equalToSuperview()
         }
     }

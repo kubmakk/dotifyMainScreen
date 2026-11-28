@@ -91,10 +91,11 @@ final class TrackCell: UICollectionViewCell {
 
     func configure(with track: Track) {
         let image: UIImage? = nil
-        trackView.configure(
-            image: image,
-            title: track.name,
-            artist: ""
-        )
+//        trackView.configure(
+//            image: image,
+//            title: track.name,
+//            artist: artist
+//        )
+        trackView.configure(image: image, title: track.name, artist: track.artist)
     }
 }

@@ -53,25 +53,26 @@ class ViewController: UIViewController {
         
         collectionView.snp.makeConstraints { make in
             make.edges.equalTo(view)
+            make.leading.trailing.equalTo(16)
         }
         loadMockData()
     }
     
     private func loadMockData() {
-        let track1 = Track(name: "Blinding Lights", duration: 200)
-        let track2 = Track(name: "Levitating", duration: 203)
-        let track3 = Track(name: "Save Your Tears", duration: 215)
-        let track4 = Track(name: "Watermelon Sugar", duration: 174)
-        let track5 = Track(name: "Don't Start Now", duration: 183)
-        let track6 = Track(name: "Circles", duration: 211)
+        let track1 = Track(name: "Blinding Lights", duration: 200, artist: "Harry Styles")
+        let track2 = Track(name: "Levitating", duration: 203, artist: "Post Malone")
+        let track3 = Track(name: "Save Your Tears", duration: 215, artist: "Dua Lipa")
+        let track4 = Track(name: "Watermelon Sugar", duration: 174, artist: "The Weeknd")
+        let track5 = Track(name: "Don't Start Now", duration: 183, artist: "ssshhhiiittt!")
+        let track6 = Track(name: "Circles", duration: 211, artist: "Nirvana")
 
         self.tracks = [track1, track2, track3, track4, track5, track6]
 
-        let album1 = Album(title: "After Hours", artist: "The Weeknd", artworkURL: nil, tracks: [track1, track3])
-        let album2 = Album(title: "Future Nostalgia", artist: "Dua Lipa", artworkURL: nil, tracks: [track2, track5])
-        let album3 = Album(title: "Fine Line", artist: "Harry Styles", artworkURL: nil, tracks: [track4])
-        let album4 = Album(title: "Hollywood's Bleeding", artist: "Post Malone", artworkURL: nil, tracks: [track6])
-        let album5 = Album(title: "1989 (Taylor's Version)", artist: "Taylor Swift", artworkURL: nil, tracks: [])
+        let album1 = Album(title: "Для вас", artist: "The Weeknd, Dua Lipa")
+        let album2 = Album(title: "Открытия", artist: "Dua Lipa, ssshhhiiittt!")
+        let album3 = Album(title: "Fine Line", artist: "Harry Styles")
+        let album4 = Album(title: "Hollywood's Bleeding", artist: "Post Malone")
+        let album5 = Album(title: "1989 (Taylor's Version)", artist: "Taylor Swift")
 
         self.albums = [album1, album2, album3, album4, album5]
 
