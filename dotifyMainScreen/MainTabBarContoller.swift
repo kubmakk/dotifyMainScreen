@@ -22,7 +22,7 @@ final class MainTabBarContoller: UITabBarController {
         setupMiniPlayer()
         viewDidLayoutSubviews()
         
-        miniPlayer.configure(title: "Цветы", artist: "ssshhhiiittt!", image: nil)
+        miniPlayer.configure(title: "Цветы", artist: "ssshhhiiittt!", image: UIImage(named: "track4"))
         
     }
     
@@ -76,9 +76,7 @@ final class MainTabBarContoller: UITabBarController {
     }
     
     func configureTrack(with track: Track) {
-        let image: UIImage? = nil
-
-        miniPlayer.configure(title: track.name, artist: track.artist, image: image)
+        miniPlayer.configure(title: track.name, artist: track.artist, image: UIImage(named: track.image))
     }
     
     

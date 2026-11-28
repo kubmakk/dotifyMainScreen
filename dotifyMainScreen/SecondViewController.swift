@@ -12,7 +12,7 @@ final class SecondViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.backgroundColor = UIColor(white: 10.0 / 255.0, alpha: 1)
+        view.backgroundColor = UIColor(white: 20/255, alpha: 1)
         
     }
 }

@@ -69,7 +69,6 @@ final class MiniPlayerView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupUI()
-        setupView()
         
     }
     
@@ -80,7 +79,7 @@ final class MiniPlayerView: UIView {
     
     private func setupUI(){
         clipsToBounds = true
-        backgroundColor = .systemBlue
+        backgroundColor = UIColor(white: 26/255 , alpha: 1)
         layer.cornerRadius = 30
         clipsToBounds = true
         addSubview(coverImage)
